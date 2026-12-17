@@ -1,0 +1,44 @@
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Segoe UI","Malgun Gothic",sans-serif;color:#142f32;background:#f4f6f4;--green:#006f59;--line:#dce4df}header,strong,.top,#controls,#tools,#tabs{display:flex;align-items:center;gap:10px}header{background:#103b37;padding:14px 4%;color:white}strong{font-size:20px;letter-spacing:-.6px}strong svg{color:#a3efaa}header span{color:#c2dad0;margin-left:16px}header button{margin-left:auto;background:none;color:white;border-color:#52726b}
+main{max-width:1490px;margin:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:30px;padding:24px 3%}
+aside,section,#comparison{border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden}aside{align-self:start;padding:20px}label{display:block;font-weight:600;margin-bottom:12px}select,input,button{border-radius:8px;border:1px solid #cedbd6;padding:8px 10px;color:inherit;background:white;font:inherit;min-width:0}
+select,button{cursor:pointer;font-weight:600}button:hover{border-color:#15967a;background:#edf9f2;color:#164339}
+aside select,#reverse{width:100%}aside select{margin-top:5px;font-size:13px}#reverse{background:#eef7f2;color:var(--green)}
+h2{font-size:17px;margin:20px 0 10px}aside h2{border-top:1px solid var(--line);padding-top:15px;font-size:15px}#inputs label{display:flex;justify-content:space-between;align-items:center;color:#4f625e;font-weight:500;margin:6px 0;font-size:13px}input[type=number]{width:80px;text-align:right;padding:5px}
+.top{justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(19px,2vw,28px);margin:1px 0;letter-spacing:-1px}small{color:#04765b;font-weight:700;letter-spacing:1px}#tabs{gap:0;background:#e4ebe7;padding:4px;border-radius:10px}#tabs button{border:none;background:transparent}#tabs .on,#play{background:var(--green);color:white}
+#metrics,#fit{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;gap:10px}#metrics div,#fit div{padding:11px 15px;background:white;border:1px solid var(--line);border-radius:12px;color:#667b76;font-size:12px}b{display:block;color:#123e35;font-size:21px;font-variant-numeric:tabular-nums}
+#scene{height:clamp(340px,44vh,570px);position:relative;overflow:hidden;background:#d6e7e4}canvas{display:block;cursor:grab;touch-action:none}#hud,#tools,#legend{position:absolute;z-index:1}#hud,#legend{background:#123930ed;color:white;padding:10px 14px;border-radius:10px;left:14px;top:14px;pointer-events:none;font-size:12px}#hud b{color:#a1f9cb}#tools{right:12px;top:14px;gap:6px}#tools button{font-size:12px;padding:6px 8px}#legend{top:auto;bottom:9px;background:#ffffffed;color:#064b8a;padding:5px 9px}#legend b{display:inline;color:#bf4f15;font-size:12px}
+#controls{padding:12px 16px 0}#controls input{flex:1;accent-color:var(--green);padding:0}#controls select{padding:4px}output{font-variant-numeric:tabular-nums}
+#profile,#sketch{display:block;width:100%;padding:0 16px}#sketch{max-height:490px}#fit{padding:0 16px}p,footer{font-size:12px;color:#536963;margin:10px 0}section p{padding:0 17px}footer{margin-top:18px}a{color:inherit}
+#comparison{display:grid;grid-template-columns:repeat(3,1fr)}#comparison button{border:2px solid transparent;border-radius:12px;text-align:left;padding:12px 16px;font-size:13px}#comparison .on{background:#e5f6eb;border-color:#158365;color:#065643}#comparison b{font-size:18px}#error{color:#b23013;position:sticky;bottom:0;background:white}
+@media(max-width:870px){main{display:flex;flex-direction:column;gap:12px;padding:12px}aside{width:100%;padding:12px}aside>label{margin:0 0 6px}#inputs{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#inputs h2{grid-column:1/-1}#inputs label{font-size:11px}input[type=number]{width:61px}header span{display:none}#metrics,#fit{grid-template-columns:1fr 1fr;gap:5px}#comparison button{padding:7px;font-size:11px}#comparison b,b{font-size:16px}#controls{gap:5px;font-size:11px}#hud{padding:6px;font-size:10px}#tools{top:auto;bottom:43px}#legend{font-size:10px}strong{font-size:16px}}
+.weather{margin-top:18px}details summary{cursor:pointer;font-weight:600;color:var(--green);padding:10px 0}
+#comparison{grid-template-columns:repeat(4,1fr)}
+#learning{padding:3px 16px;background:white;border-radius:12px;border:1px solid var(--line)}
+#report svg{width:100%;height:80px;background:#edf7ef;border-radius:7px}
+#conditions{margin:0}#error{color:#ae3500}
+#inputs h2{margin-top:12px}#inputs details{margin-top:12px;border-top:1px solid var(--line)}
+#hud{font-variant-numeric:tabular-nums}
+@media(max-width:870px){#comparison{grid-template-columns:1fr 1fr}#inputs details{grid-column:1/-1}#inputs{display:block}#inputs label{font-size:13px}#inputs input[type=number]{width:84px}}
+.pin{position:absolute;transform:translate(-50%,-125%);background:#134580;color:white;font-size:11px;font-weight:700;pointer-events:none;padding:2px 7px;border-radius:6px}
+#finishLabel{background:#123834}
+#choices{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+#choices button{flex:1 1 142px;text-align:left;font-size:13px;line-height:1.7;padding:7px 12px}
+#choices button span{display:block;font-size:12px;font-weight:400}
+#choices .on{background:#123e35;color:#fff;border-color:#123e35}
+#choices [data-key=trial]{border:1px dashed #a9520f;color:#99440d}
+#choices [data-key=trial].on{color:white;background:#984114}
+#why{margin:6px 0 0;font-size:13px}#legend em{font-style:normal;font-weight:700;color:#933fae}
+#naver{margin-top:14px;border-top:1px solid var(--line)}
+#naver a{color:#00704d;font-weight:600;font-size:13px}#qr svg{width:100%;max-height:205px}
+#naver label{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+#diff{color:#00704d}#metrics{margin:10px 0}
+#hud strong{font-size:12px;color:#ffdfa0}
+#telemetry{display:flex;flex-wrap:wrap;justify-content:space-around;background:#103b37;color:#eefaf5;font-size:13px;padding:9px;gap:7px 14px;font-variant-numeric:tabular-nums}
+#telemetry i{font-style:normal;color:#a1f9cb}
+#presets{display:flex;gap:10px}#presets button{flex:1;text-align:left;font-size:13px;line-height:1.8;padding:11px 15px}
+#presets button.on{border-color:#04785a;background:#e5f6eb}
+#presets button b{font-size:18px}
+@media(max-width:600px){#presets button{padding:6px;font-size:11px}#presets button b{font-size:14px}#telemetry{font-size:11px}}
+#motorDiagram{margin-top:12px;background:white;border:1px solid var(--line);padding:4px 16px;border-radius:12px}
+#torquePlot{max-width:840px;width:100%;display:block;margin:auto}
+#torqueInfo{font-size:13px;text-align:center}

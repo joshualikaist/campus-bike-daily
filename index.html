@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Bike Daily · 대전</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="film.css"></head>
+<body><header><strong><svg width="40" height="26" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="17" r="7"/><circle cx="31" cy="17" r="7"/><path d="M9 17L16 7H27L19 17H9M19 17L14 3H10M31 17L25 2H31"/></svg> Campus Bike Daily</strong><span>대전 &nbsp; / &nbsp; 전기자전거 설계실</span><button id="reset">기본값 복원</button></header>
+<main><aside>
+<label>캠퍼스<select id="school"></select></label>
+<label>출발<select id="start"></select></label>
+<label>도착<select id="end"></select></label>
+<button id="reverse">⇄ &nbsp; 출발 · 도착 바꾸기</button>
+<label class="weather">날씨<select id="weather"><option value="clear">맑음 · 무풍</option><option value="live">현재 날씨 불러오기</option><option value="rain">비 · 북풍 3 m/s</option><option value="slick">폭우 · 미끄러운 노면</option><option value="wind">강풍 · 서풍 7 m/s</option></select></label>
+<p id="conditions" aria-live="polite"></p>
+<details id="naver"><summary>네이버지도와 비교</summary>
+<a id="navlink">네이버지도 앱에서 자전거 길찾기 ↗</a><div id="qr"></div>
+<p>휴대폰에서 QR을 스캔하세요. 같은 도로 지점을 사용합니다. 앱 설치 및 스캐너의 nmap 링크 지원이 필요합니다.</p>
+<p id="coords"></p><a href="https://map.naver.com/p/directions" target="_blank" rel="noopener">PC 길찾기 열기 ↗</a>
+<p>네이버 결과를 입력하면 선택 경로와 비교합니다.</p>
+<label>거리 (m)<input type="number" id="refD" min="1"></label>
+<label>시간 (분)<input type="number" id="refT" min="0" step="any"></label>
+<p id="diff"></p></details>
+<div id="inputs"></div><p id="error" role="alert"></p>
+</aside><article>
+<div class="top"><div><small id="tag"></small><h1 id="title">지형 불러오는 중…</h1></div><div id="tabs"><button class="on">3D 주행</button><button>체형 설계</button></div></div>
+<div id="choices"></div><p id="why"></p><div id="metrics"></div>
+<section id="terrain">
+<div id="scene">
+<div id="filmOverlay">
+<div id="filmTitle"><svg width="25" height="16" viewBox="0 0 25 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M0 14L8 4L13 10M8 14L18 2L25 14"/></svg><span id="filmName"></span></div>
+<svg id="dash" viewBox="0 0 170 126" role="img" aria-label="주행 속도와 모터 출력">
+<path d="M20 96A67 67 0 1 1 150 96" pathLength="100" stroke="#fff" stroke-opacity=".38" stroke-width="2" fill="none"/>
+<path id="speedArc" d="M20 96A67 67 0 1 1 150 96" pathLength="100" stroke="#ffcf75" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g id="ticks"></g><g text-anchor="middle" fill="white"><text x="85" y="78" id="filmSpeed" font-size="40" font-weight="600">0.0</text><text x="85" y="95" font-size="10" letter-spacing="2">KM/H</text><text x="85" y="117" font-size="12" id="filmPower"></text></g></svg>
+<div id="turn"><svg width="32" height="32" viewBox="0 0 32 32"><path id="turnIcon" fill="none" stroke="#6affdc" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg><span id="turnText"></span></div><div id="mini"><svg viewBox="-7 -7 154 98"><path id="miniStreets" fill="none" stroke="#c5e1ec" stroke-opacity=".53" stroke-width="1"/><path id="mapShadow" fill="none" stroke="#0b232a" stroke-width="5"/><path id="mapLine" fill="none" stroke="#fff" stroke-width="2.4"/><path id="mapRun" fill="none" stroke="#ffd17e" stroke-width="3"/><circle id="mapDot" r="4" fill="#ffb333" stroke="white" stroke-width="2"/></svg><span id="remain"></span></div>
+</div><span class="pin" id="originLabel"></span><span class="pin" id="finishLabel"></span><div id="hud"></div><div id="tools">
+<button id="cinema" aria-pressed="true">시네마</button>
+<button id="shot">카메라 · 연출</button>
+<button id="expand" aria-label="몰입 화면" title="몰입 화면 (F)">⛶</button><button id="follow">전체 경로</button><button id="campus" hidden>캠퍼스 전체</button><button id="scale">고도 ×1</button><button id="nextBend">다음 코너</button><button id="home">시점 복원</button></div><div id="legend">● 출발 &nbsp; ◆ 도착 &nbsp; ━ 추천 경로 &nbsp; <b>━ 가상 개방</b> <em>━ 하차</em></div></div>
+<div id="telemetry"></div><div id="controls"><button id="play">▶ 재생</button><input type="range" id="seek" aria-label="주행 시간" min="0" max="10000" value="0"><output id="clock"></output><select id="rate" aria-label="재생 배속"><option>1</option><option>5</option><option>10</option><option>20</option></select>×</div>
+<svg id="profile" viewBox="0 0 820 85" role="img" aria-label="누적 거리별 고도"></svg>
+<p id="geo"></p><p id="warning" style="color:#99440d"></p></section>
+<section id="design" hidden><div id="fit"></div><svg id="sketch" viewBox="0 0 900 610"></svg>
+<p>안장 높이는 크랭크 축 중심에서 안장 윗면까지 인심 × 0.883에 미세 조정을 적용합니다. 상체와 팔 길이는 키로 추정합니다. 고급 설정에서 실측값을 지정할 수 있습니다. 핸들 위치는 가정한 팔 굽힘을 적용한 설계 초안입니다. 실제 프레임 호환성과 탑승 자세는 별도로 확인하세요.</p></section>
+<details id="motorDiagram"><summary>모터 회전수와 토크 · 주행 기록</summary>
+<svg id="torquePlot" viewBox="0 0 720 186" role="img" aria-label="바퀴 회전수에 따른 모터 최대 토크와 현재 작동점"></svg>
+<p id="torqueInfo"></p></details>
+<h2>같은 길에서 모터 설정 비교</h2><div id="presets"></div><p id="tradeoff"></p>
+<h2>보조 방식 비교</h2><div id="comparison"></div><p id="summary"></p>
+<details id="learning"><summary>ANN 학습 결과와 제어 원리</summary><div id="report"></div></details>
+<footer><a href="https://open-meteo.com/">날씨 · Open-Meteo</a> &nbsp;|&nbsp; 지도 기반 추정 · 현장 검증 전 &nbsp;|&nbsp; 드래그 회전 · 휠 확대 &nbsp;|&nbsp; <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus GLO-30</a>
+<br>도로 통행 및 고도는 실제와 다를 수 있습니다. 지도 경로를 따라 가상 위치를 재생합니다.</footer>
+</article></main><script src="three.min.js"></script><script src="qrcode.js"></script><script src="world.js"></script><script src="cinema.js"></script><script src="view.js"></script></body></html>
