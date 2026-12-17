@@ -27,8 +27,15 @@ def weather(key):
 BASE = Path(__file__).resolve().parent
 DATA = json.loads((BASE/"campuses.json").read_text(encoding="utf8"))
 STATIC = {"":("index.html","text/html"), "style.css":("style.css","text/css"),
+          "bike.py":("bike.py","text/plain"),
+          "routing.py":("routing.py","text/plain"),
+          "app.py":("app.py","text/plain"),
+          "campuses.json":("campuses.json","application/json"),
+          "model.json":("model.json","application/json"),
           "three.min.js":("three.min.js","text/javascript"),
           "cinema.js":("cinema.js","text/javascript"),
+          "pages.js":("pages.js","text/javascript"),
+          "pages-worker.js":("pages-worker.js","text/javascript"),
           "film.css":("film.css","text/css"),
           "horizon.svg":("horizon.svg","image/svg+xml"),
           "world.js":("world.js","text/javascript"),
