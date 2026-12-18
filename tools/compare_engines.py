@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from bike import run, validate
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]/"results"
 
 
 def main():

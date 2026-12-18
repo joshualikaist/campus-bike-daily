@@ -1,6 +1,6 @@
 // GitHub Pages has no Python server. Run the same calculations in a worker.
 if (location.hostname.endsWith('github.io')) {
- const nativeFetch=window.fetch.bind(window), worker=new Worker('pages-worker.js');
+ const nativeFetch=window.fetch.bind(window), worker=new Worker('web/pages-worker.js');
  const pending=new Map();let next=0;
  worker.onmessage=({data})=>{
   const job=pending.get(data.id);if(!job)return;

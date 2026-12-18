@@ -3,7 +3,7 @@ let cinematic=true,shot=0,skyMap,filmSky,keyDir,screenPass,buffer,screenCamera,m
 function filming(){return cinematic&&follow}
 function initCinema(){
  riderView.value=V()
- skyMap=new T.TextureLoader().load('horizon.svg',()=>{if(marker)draw()})
+ skyMap=new T.TextureLoader().load('web/horizon.svg',()=>{if(marker)draw()})
  skyMap.wrapS=T.RepeatWrapping
  skyMap.colorSpace=T.SRGBColorSpace
  $('cinema').onclick=()=>{

@@ -62,7 +62,7 @@ def train():
     print(stats)
     model=dict(mean=mean.tolist(),std=std.tolist(),weights=w.T.tolist(),bias=b.tolist(),
                output=v.ravel().tolist(),intercept=float(c[0]),stats=stats)
-    Path(__file__).with_name("model.json").write_text(json.dumps(model),encoding="utf8")
+    (Path(__file__).resolve().parents[1]/"model.json").write_text(json.dumps(model),encoding="utf8")
 
 if __name__=="__main__":
     train()

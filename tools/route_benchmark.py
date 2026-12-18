@@ -8,7 +8,7 @@ from app import DATA, plan
 def main():
     started=perf_counter()
     count=0
-    with Path(__file__).with_name("route_comparison.csv").open("w",encoding="utf-8-sig",newline="") as f:
+    with (Path(__file__).resolve().parents[1]/"results/route_comparison.csv").open("w",encoding="utf-8-sig",newline="") as f:
         out=csv.writer(f)
         out.writerow(["학교","출발","도착","기준","거리_m","예상_s","하차_m","상승_m","배터리_Wh"])
         for school in DATA.values():

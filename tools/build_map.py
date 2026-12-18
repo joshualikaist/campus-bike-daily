@@ -165,4 +165,4 @@ if __name__=="__main__":
     ways={i:(tags,nodes) for i,tags,nodes in map(json.loads,open(sys.argv[1],encoding="utf8"))}
     with rasterio.open(sys.argv[2]) as dem:
         result={k:build(k,c,ways,dem) for k,c in SCHOOLS.items()}
-    Path(__file__).with_name("campuses.json").write_text(json.dumps(result,ensure_ascii=False,separators=(",",":")),encoding="utf8")
+    (Path(__file__).resolve().parents[1]/"campuses.json").write_text(json.dumps(result,ensure_ascii=False,separators=(",",":")),encoding="utf8")

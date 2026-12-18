@@ -43,9 +43,14 @@ STATIC = {"":("index.html","text/html"), "style.css":("style.css","text/css"),
           "view.js":("view.js","text/javascript")}
 
 
+STATIC = {("web/" + k if k.endswith((".js", ".css", ".svg")) else k):
+          (("web/" + file if k.endswith((".js", ".css", ".svg")) else file), mime)
+          for k, (file, mime) in STATIC.items()}
+
+
 class Handler(BaseHTTPRequestHandler):
     def reply(self, data, typ="application/json", code=200):
-        if typ == "application/json":
+        if typ == "application/json" and not isinstance(data, bytes):
             data = json.dumps(data,ensure_ascii=False,allow_nan=False).encode()
         self.send_response(code)
         self.send_header("Content-Type",typ+"; charset=utf-8")

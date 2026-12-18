@@ -2,7 +2,7 @@ import unittest
 import math
 from app import DATA, compare, plan
 from bike import validate, fit, run, motor_force, RADIUS
-from assist_demo import simulate
+from tools.assist_demo import simulate
 
 
 class BikeTests(unittest.TestCase):

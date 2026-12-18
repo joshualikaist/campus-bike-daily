@@ -2,7 +2,7 @@ importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
 const ready=(async()=>{
  const py=await loadPyodide();
  for(const name of ['bike.py','routing.py','app.py','campuses.json','model.json']){
-  const response=await fetch(name);
+  const response=await fetch('../'+name);
   if(!response.ok)throw Error('파일을 불러오지 못했습니다: '+name);
   py.FS.writeFile(name,await response.text());
  }
